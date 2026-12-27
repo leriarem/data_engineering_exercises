@@ -1,0 +1,647 @@
+Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 6.18.58.1-microsoft-standard-WSL2 x86_64)
+
+ * Documentation:  https://docs.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+ System information as of Sun Dec 27 10:57:45 UTC 2026
+
+  System load:  0.36                Processes:             52
+  Usage of /:   0.1% of 1006.85GB   Users logged in:       0
+  Memory usage: 15%                 IPv4 address for eth0: 172.20.195.31
+  Swap usage:   0%
+
+  => /usr/src/linux-headers-6.18.58.1-microsoft-standard-WSL2 is using 100.0%
+     of 96MB
+
+
+This message is shown once a day. To disable it please create the
+/home/leriarem/.hushlogin file.
+leriarem@WIN-CIB8F2B2PR3:~$ mkdir -p ~/Airflow
+cd ~/Airflow
+pwd
+/home/leriarem/Airflow
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ curl -LfO 'https://airflow.apache.org/docs/apache-airflow/3.4.1/docker-compose.yaml'
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+100  13037 100  13037   0      0  22414      0                              0
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ ls -lh
+total 16K
+-rw-r--r-- 1 leriarem leriarem 13K Dec 27 10:59 docker-compose.yaml
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ mkdir -p ./dags ./logs ./plugins ./config
+echo -e "AIRFLOW_UID=$(id -u)" > .env
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ ls -la
+cat .env
+total 44
+drwxr-xr-x 6 leriarem leriarem  4096 Dec 27 11:00 .
+drwxr-x--- 7 leriarem leriarem  4096 Dec 27 10:57 ..
+-rw-r--r-- 1 leriarem leriarem    17 Dec 27 11:00 .env
+drwxr-xr-x 2 leriarem leriarem  4096 Dec 27 11:00 config
+drwxr-xr-x 2 leriarem leriarem  4096 Dec 27 11:00 dags
+-rw-r--r-- 1 leriarem leriarem 13037 Dec 27 10:59 docker-compose.yaml
+drwxr-xr-x 2 leriarem leriarem  4096 Dec 27 11:00 logs
+drwxr-xr-x 2 leriarem leriarem  4096 Dec 27 11:00 plugins
+AIRFLOW_UID=1000
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ docker info --format '{{.MemTotal}}'
+free -h
+docker compose version
+8197406720
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.4Gi       2.9Gi        50Mi       3.5Gi       6.2Gi
+Swap:          2.0Gi          0B       2.0Gi
+Docker Compose version v5.8.1
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ sudo docker compose up airflow-init
+[sudo: authenticate] Password:
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+[+] up 51/53
+ ✔ Image redis:7.2-bookworm                                      Pulled  481.4s
+ ✔ Image postgres:16                                             Pulled  377.7s
+ ⠦ Image apache/airflow:3.4.1 [⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣦⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿]      Pulling 956.7s
+short read: expected 454034192 bytes but got 291713621: unexpected EOF
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ sudo docker compose up airflow-init
+[sudo: authenticate] Password:
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+[+] up 33/33
+ ✔ Image apache/airflow:3.4.1        Pulled                              195.8s
+ ✔ Network airflow_default           Created                               0.1s
+ ✔ Volume airflow_postgres-db-volume Created                               0.0s
+ ✔ Container airflow-redis-1         Created                               0.3s
+ ✔ Container airflow-postgres-1      Created                               0.3s
+ ✔ Container airflow-airflow-init-1  Created                               0.2s
+Attaching to airflow-init-1
+Container airflow-redis-1 Waiting
+Container airflow-postgres-1 Waiting
+Container airflow-postgres-1 Healthy
+Container airflow-redis-1 Healthy
+airflow-init-1  |
+airflow-init-1  | Creating missing opt dirs if missing:
+airflow-init-1  |
+airflow-init-1  |
+airflow-init-1  | Airflow version:
+airflow-init-1  | The container is run as root user. For security, consider using a regular user account.
+airflow-init-1  | 2026-12-27T11:26:20.978246Z [info     ] Performing upgrade to the metadata database [airflow.cli.commands.db_command] loc=db_command.py:134url=postgresql+psycopg://airflow:***@postgres/airflow
+airflow-init-1  | 2026-12-27T11:26:21.429630Z [info     ] Context impl PostgresqlImpl.   [alembic.runtime.migration] loc=migration.py:205
+airflow-init-1  | 2026-12-27T11:26:21.429927Z [info     ] Will assume transactional DDL. [alembic.runtime.migration] loc=migration.py:208
+airflow-init-1  | 2026-12-27T11:26:23.728835Z [warning  ] starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement. [py.warnings] category=StarletteDeprecationWarning filename=/home/airflow/.local/lib/python3.13/site-packages/fastapi/middleware/wsgi.py lineno=1
+airflow-init-1  | 2026-12-27T11:26:24.019001Z [info     ] Context impl PostgresqlImpl.   [alembic.runtime.migration] loc=migration.py:205
+airflow-init-1  | 2026-12-27T11:26:24.019225Z [info     ] Will assume transactional DDL. [alembic.runtime.migration] loc=migration.py:208
+airflow-init-1  | 2026-12-27T11:26:24.020708Z [info     ] Creating Airflow database tables from the ORM [airflow.utils.db] loc=db.py:750
+airflow-init-1  | 2026-12-27T11:26:24.020998Z [info     ] Creating global lockcontext   [airflow.utils.db] loc=db.py:731
+airflow-init-1  | 2026-12-27T11:26:24.060567Z [info     ] Pool status: Pool size: 5  Connections in pool: 0 Current Overflow: -3 Current Checked out connections: 2 [airflow.utils.db] loc=db.py:734
+airflow-init-1  | 2026-12-27T11:26:24.060994Z [info     ] Creating metadata          [airflow.utils.db] loc=db.py:736
+airflow-init-1  | 2026-12-27T11:26:26.075761Z [info     ] Getting alembic config         [airflow.utils.db] loc=db.py:739
+airflow-init-1  | 2026-12-27T11:26:26.078607Z [info     ] Stamping migration head        [airflow.utils.db] loc=db.py:742
+airflow-init-1  | 2026-12-27T11:26:26.086355Z [info     ] Context impl PostgresqlImpl.   [alembic.runtime.migration] loc=migration.py:205
+airflow-init-1  | 2026-12-27T11:26:26.086733Z [info     ] Will assume transactional DDL. [alembic.runtime.migration] loc=migration.py:208
+airflow-init-1  | 2026-12-27T11:26:26.266021Z [info     ] Running stamp_revision  -> b4f1a7d2c903 [alembic.runtime.migration] loc=migration.py:611
+airflow-init-1  | 2026-12-27T11:26:26.275778Z [info     ] Airflow database tables created [airflow.utils.db] loc=db.py:745
+airflow-init-1  | 2026-12-27T11:26:26.276598Z [info     ] Context impl PostgresqlImpl.   [alembic.runtime.migration] loc=migration.py:205
+airflow-init-1  | 2026-12-27T11:26:26.276800Z [info     ] Will assume transactional DDL. [alembic.runtime.migration] loc=migration.py:208
+airflow-init-1  | 2026-12-27T11:26:26.279880Z [info     ] Creating FABDBManager tables from the ORM [airflow.providers.fab.auth_manager.models.db.FABDBManager] loc=db_manager.py:137
+airflow-init-1  | 2026-12-27T11:26:26.605191Z [info     ] Context impl PostgresqlImpl.   [alembic.runtime.migration] loc=migration.py:205
+airflow-init-1  | 2026-12-27T11:26:26.605563Z [info     ] Will assume transactional DDL. [alembic.runtime.migration] loc=migration.py:208
+airflow-init-1  | 2026-12-27T11:26:26.640032Z [info     ] Running stamp_revision  -> 20f2f9e27083 [alembic.runtime.migration] loc=migration.py:611
+airflow-init-1  | 2026-12-27T11:26:26.646227Z [info     ] FABDBManager tables have been created from the ORM [airflow.providers.fab.auth_manager.models.db.FABDBManager] loc=db_manager.py:143
+airflow-init-1  | 2026-12-27T11:26:26.830079Z [info     ] Database migration done!       [airflow.cli.commands.db_command] loc=db_command.py:152
+airflow-init-1  | 2026-12-27T11:26:33.424577Z [warning  ] starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement. [py.warnings] category=StarletteDeprecationWarning filename=/home/airflow/.local/lib/python3.13/site-packages/fastapi/middleware/wsgi.py lineno=1
+airflow-init-1  | 2026-12-27T11:26:33.552765Z [warning  ] Using the in-memory storage for tracking rate limits as no storage was explicitly specified. This is not recommended for production use. See: https://flask-limiter.readthedocs.io#configuring-a-storage-backend for documentation about configuring the storage backend. [py.warnings] category=UserWarning filename=/home/airflow/.local/lib/python3.13/site-packages/flask_limiter/_extension.py lineno=364
+airflow-init-1  | 2026-12-27T11:26:33.571952Z [info     ] Inserted Role: Admin          [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:1577
+airflow-init-1  | 2026-12-27T11:26:33.575848Z [warning  ] No user yet created,use flask fab command to do it. [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:1097
+airflow-init-1  | 2026-12-27T11:26:33.601440Z [info     ] Created Permission View: can read on DAGs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.619030Z [info     ] Created Permission View: can edit on DAGs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.635785Z [info     ] Created Permission View: can delete on DAGs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.661778Z [info     ] Inserted Role: Public          [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:1577
+airflow-init-1  | 2026-12-27T11:26:33.668189Z [info     ] Inserted Role: Viewer          [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:1577
+airflow-init-1  | 2026-12-27T11:26:33.682267Z [info     ] Added Permission canread on DAGs to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.697095Z [info     ] Created Permission View: can read on DAG Dependencies [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.703715Z [info     ] Added Permission canread on DAG Dependencies to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.717586Z [info     ] Created Permission View: can read on DAG Code [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.724317Z [info     ] Added Permission canread on DAG Code to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.738723Z [info     ] Created Permission View: can read on DAG Runs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.744682Z [info     ] Added Permission canread on DAG Runs to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.759490Z [info     ] Created Permission View: can read on DAG Versions [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.765328Z [info     ] Added Permission canread on DAG Versions to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.780948Z [info     ] Created Permission View: can read on DAG Warnings [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.786432Z [info     ] Added Permission canread on DAG Warnings to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.800171Z [info     ] Created Permission View: can read on Assets [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.806530Z [info     ] Added Permission canread on Assets to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.820350Z [info     ] Created Permission View: can read on Asset Aliases [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.827411Z [info     ] Added Permission canread on Asset Aliases to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.841808Z [info     ] Created Permission View: can read on Backfills [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.847889Z [info     ] Added Permission canread on Backfills to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.861814Z [info     ] Created Permission View: can read on Cluster Activity [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.867694Z [info     ] Added Permission canread on Cluster Activity to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.883130Z [info     ] Created Permission View: can read on Pools [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.889451Z [info     ] Added Permission canread on Pools to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.902784Z [info     ] Created Permission View: can read on ImportError [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.909962Z [info     ] Added Permission canread on ImportError to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.924919Z [info     ] Created Permission View: can read on Jobs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.930756Z [info     ] Added Permission canread on Jobs to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.945474Z [info     ] Created Permission View: can read on My Password [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.951235Z [info     ] Added Permission canread on My Password to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.966627Z [info     ] Created Permission View: can edit on My Password [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.973677Z [info     ] Added Permission canedit on My Password to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:33.987583Z [info     ] Created Permission View: can read on My Profile [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:33.993827Z [info     ] Added Permission canread on My Profile to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.006875Z [info     ] Created Permission View: can edit on My Profile [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.013177Z [info     ] Added Permission canedit on My Profile to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.028596Z [info     ] Created Permission View: can read on SLA Misses [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.034368Z [info     ] Added Permission canread on SLA Misses to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.055028Z [info     ] Created Permission View: can read on Task Instances [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.066227Z [info     ] Added Permission canread on Task Instances to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.090778Z [info     ] Created Permission View: can read on Task Logs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.100775Z [info     ] Added Permission canread on Task Logs to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.126705Z [info     ] Created Permission View: can read on XComs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.136731Z [info     ] Added Permission canread on XComs to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.161775Z [info     ] Created Permission View: can read on HITL Detail [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.171122Z [info     ] Added Permission canread on HITL Detail to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.196174Z [info     ] Created Permission View: can read on Website [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.204698Z [info     ] Added Permission canread on Website to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.236991Z [info     ] Created Permission View: menu access on Browse [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.247188Z [info     ] Added Permission menu access on Browse to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.267017Z [info     ] Created Permission View: menu access on DAGs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.277752Z [info     ] Added Permission menu access on DAGs to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.298130Z [info     ] Created Permission View: menu access on DAG Dependencies [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.312230Z [info     ] Added Permission menu access on DAG Dependencies to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.335882Z [info     ] Created Permission View: menu access on DAG Runs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.347195Z [info     ] Added Permission menu access on DAG Runs to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.367722Z [info     ] Created Permission View: menu access on Assets [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.378702Z [info     ] Added Permission menu access on Assets to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.400191Z [info     ] Created Permission View: menu access on Cluster Activity [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.411560Z [info     ] Added Permission menu access on Cluster Activity to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.435799Z [info     ] Created Permission View: menu access on Documentation [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.447601Z [info     ] Added Permission menu access on Documentation to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.472902Z [info     ] Created Permission View: menu access on Docs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.482751Z [info     ] Added Permission menu access on Docs to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.503914Z [info     ] Created Permission View: menu access on Jobs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.514513Z [info     ] Added Permission menu access on Jobs to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.535837Z [info     ] Created Permission View: menu access on SLA Misses [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.547519Z [info     ] Added Permission menu access on SLA Misses to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.567554Z [info     ] Created Permission View: menu access on Task Instances [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:34.578342Z [info     ] Added Permission menu access on Task Instances to role Viewer [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.591457Z [info     ] Inserted Role: User          [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:1577
+airflow-init-1  | 2026-12-27T11:26:34.603638Z [info     ] Added Permission canread on DAGs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.620129Z [info     ] Added Permission canread on DAG Dependencies to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.637231Z [info     ] Added Permission canread on DAG Code to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.654326Z [info     ] Added Permission canread on DAG Runs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.671026Z [info     ] Added Permission canread on DAG Versions to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.690518Z [info     ] Added Permission canread on DAG Warnings to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.707193Z [info     ] Added Permission canread on Assets to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.724581Z [info     ] Added Permission canread on Asset Aliases to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.742970Z [info     ] Added Permission canread on Backfills to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.760173Z [info     ] Added Permission canread on Cluster Activity to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.777720Z [info     ] Added Permission canread on Pools to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.794798Z [info     ] Added Permission canread on ImportError to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.812701Z [info     ] Added Permission canread on Jobs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.830885Z [info     ] Added Permission canread on My Password to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.848519Z [info     ] Added Permission canedit on My Password to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.866143Z [info     ] Added Permission canread on My Profile to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.885632Z [info     ] Added Permission canedit on My Profile to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.906164Z [info     ] Added Permission canread on SLA Misses to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.925486Z [info     ] Added Permission canread on Task Instances to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.943455Z [info     ] Added Permission canread on Task Logs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.961141Z [info     ] Added Permission canread on XComs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.979305Z [info     ] Added Permission canread on HITL Detail to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:34.997917Z [info     ] Added Permission canread on Website to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.016389Z [info     ] Added Permission menu access on Browse to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.034113Z [info     ] Added Permission menu access on DAGs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.053444Z [info     ] Added Permission menu access on DAG Dependencies to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.070468Z [info     ] Added Permission menu access on DAG Runs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.088433Z [info     ] Added Permission menu access on Assets to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.105358Z [info     ] Added Permission menu access on Cluster Activity to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.122553Z [info     ] Added Permission menu access on Documentation to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.141821Z [info     ] Added Permission menu access on Docs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.159725Z [info     ] Added Permission menu access on Jobs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.176942Z [info     ] Added Permission menu access on SLA Misses to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.194230Z [info     ] Added Permission menu access on Task Instances to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.203984Z [info     ] Added Permission canedit on DAGs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.213914Z [info     ] Added Permission candelete on DAGs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.238322Z [info     ] Created Permission View: can create on Task Instances [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:35.249267Z [info     ] Added Permission cancreate on Task Instances to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.269354Z [info     ] Created Permission View: can edit on Task Instances [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:35.279993Z [info     ] Added Permission canedit on Task Instances to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.300640Z [info     ] Created Permission View: can delete on Task Instances [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:35.312368Z [info     ] Added Permission candelete on Task Instances to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.333691Z [info     ] Created Permission View: can create on DAG Runs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:35.345229Z [info     ] Added Permission cancreate on DAG Runs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.365302Z [info     ] Created Permission View: can edit on DAG Runs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:35.376174Z [info     ] Added Permission canedit on DAG Runs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.397401Z [info     ] Created Permission View: can delete on DAG Runs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:35.409147Z [info     ] Added Permission candelete on DAG Runs to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.430027Z [info     ] Created Permission View: can edit on HITL Detail [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:35.441682Z [info     ] Added Permission canedit on HITL Detail to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.463681Z [info     ] Created Permission View: can create on Assets [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:35.473898Z [info     ] Added Permission cancreate on Assets to role User [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.486282Z [info     ] Inserted Role: Op          [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:1577
+airflow-init-1  | 2026-12-27T11:26:35.500371Z [info     ] Added Permission canread on DAGs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.519773Z [info     ] Added Permission canread on DAG Dependencies to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.538329Z [info     ] Added Permission canread on DAG Code to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.558269Z [info     ] Added Permission canread on DAG Runs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.574844Z [info     ] Added Permission canread on DAG Versions to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.591014Z [info     ] Added Permission canread on DAG Warnings to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.607742Z [info     ] Added Permission canread on Assets to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.624216Z [info     ] Added Permission canread on Asset Aliases to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.640466Z [info     ] Added Permission canread on Backfills to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.656851Z [info     ] Added Permission canread on Cluster Activity to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.673711Z [info     ] Added Permission canread on Pools to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.690044Z [info     ] Added Permission canread on ImportError to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.707666Z [info     ] Added Permission canread on Jobs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.725341Z [info     ] Added Permission canread on My Password to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.742583Z [info     ] Added Permission canedit on My Password to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.760661Z [info     ] Added Permission canread on My Profile to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.777496Z [info     ] Added Permission canedit on My Profile to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.795073Z [info     ] Added Permission canread on SLA Misses to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.812428Z [info     ] Added Permission canread on Task Instances to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.830499Z [info     ] Added Permission canread on Task Logs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.848289Z [info     ] Added Permission canread on XComs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.866777Z [info     ] Added Permission canread on HITL Detail to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.884590Z [info     ] Added Permission canread on Website to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.902777Z [info     ] Added Permission menu access on Browse to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.920469Z [info     ] Added Permission menu access on DAGs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.938443Z [info     ] Added Permission menu access on DAG Dependencies to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.954738Z [info     ] Added Permission menu access on DAG Runs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.972072Z [info     ] Added Permission menu access on Assets to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:35.990037Z [info     ] Added Permission menu access on Cluster Activity to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.007424Z [info     ] Added Permission menu access on Documentation to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.025471Z [info     ] Added Permission menu access on Docs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.042936Z [info     ] Added Permission menu access on Jobs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.061880Z [info     ] Added Permission menu access on SLA Misses to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.082038Z [info     ] Added Permission menu access on Task Instances to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.094034Z [info     ] Added Permission canedit on DAGs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.103800Z [info     ] Added Permission candelete on DAGs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.122440Z [info     ] Added Permission cancreate on Task Instances to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.141282Z [info     ] Added Permission canedit on Task Instances to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.158525Z [info     ] Added Permission candelete on Task Instances to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.176090Z [info     ] Added Permission cancreate on DAG Runs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.192574Z [info     ] Added Permission canedit on DAG Runs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.210078Z [info     ] Added Permission candelete on DAG Runs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.228165Z [info     ] Added Permission canedit on HITL Detail to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.245399Z [info     ] Added Permission cancreate on Assets to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.270685Z [info     ] Created Permission View: menu access on Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.280717Z [info     ] Added Permission menu access on Admin to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.305143Z [info     ] Created Permission View: menu access on Dag Bundles [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.316244Z [info     ] Added Permission menu access on Dag Bundles to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.337138Z [info     ] Created Permission View: can read on Dag Bundles [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.347680Z [info     ] Added Permission canread on Dag Bundles to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.372501Z [info     ] Created Permission View: menu access on Configurations [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.382712Z [info     ] Added Permission menu access on Configurations to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.406868Z [info     ] Created Permission View: menu access on Connections [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.416678Z [info     ] Added Permission menu access on Connections to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.436538Z [info     ] Created Permission View: menu access on Pools [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.446797Z [info     ] Added Permission menu access on Pools to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.471493Z [info     ] Created Permission View: menu access on Plugins [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.481653Z [info     ] Added Permission menu access on Plugins to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.506430Z [info     ] Created Permission View: menu access on Variables [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.516236Z [info     ] Added Permission menu access on Variables to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.540776Z [info     ] Created Permission View: menu access on Providers [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.550695Z [info     ] Added Permission menu access on Providers to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.571759Z [info     ] Created Permission View: menu access on XComs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.582654Z [info     ] Added Permission menu access on XComs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.604441Z [info     ] Created Permission View: menu access on HITL Detail [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.615592Z [info     ] Added Permission menu access on HITL Detail to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.636841Z [info     ] Created Permission View: can read on Configurations [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.647038Z [info     ] Added Permission canread on Configurations to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.667698Z [info     ] Created Permission View: can create on Connections [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.679123Z [info     ] Added Permission cancreate on Connections to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.701275Z [info     ] Created Permission View: can read on Connections [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.712781Z [info     ] Added Permission canread on Connections to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.735812Z [info     ] Created Permission View: can edit on Connections [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.746117Z [info     ] Added Permission canedit on Connections to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.765997Z [info     ] Created Permission View: can delete on Connections [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.777056Z [info     ] Added Permission candelete on Connections to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.797074Z [info     ] Created Permission View: can create on Pools [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.807635Z [info     ] Added Permission cancreate on Pools to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.828367Z [info     ] Created Permission View: can edit on Pools [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.837802Z [info     ] Added Permission canedit on Pools to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.857443Z [info     ] Created Permission View: can delete on Pools [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.866951Z [info     ] Added Permission candelete on Pools to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.887125Z [info     ] Created Permission View: can read on Plugins [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.897410Z [info     ] Added Permission canread on Plugins to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.918216Z [info     ] Created Permission View: can read on Providers [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.929545Z [info     ] Added Permission canread on Providers to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.949740Z [info     ] Created Permission View: can create on Variables [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.960616Z [info     ] Added Permission cancreate on Variables to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:36.982672Z [info     ] Created Permission View: can read on Variables [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:36.994448Z [info     ] Added Permission canread on Variables to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.014648Z [info     ] Created Permission View: can edit on Variables [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.025209Z [info     ] Added Permission canedit on Variables to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.045867Z [info     ] Created Permission View: can delete on Variables [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.055019Z [info     ] Added Permission candelete on Variables to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.075403Z [info     ] Created Permission View: can create on XComs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.084755Z [info     ] Added Permission cancreate on XComs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.104385Z [info     ] Created Permission View: can edit on XComs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.114829Z [info     ] Added Permission canedit on XComs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.134784Z [info     ] Created Permission View: can delete on XComs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.145688Z [info     ] Added Permission candelete on XComs to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.173189Z [info     ] Created Permission View: can edit on Assets [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.182544Z [info     ] Added Permission canedit on Assets to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.202817Z [info     ] Created Permission View: can delete on Assets [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.214386Z [info     ] Added Permission candelete on Assets to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.236653Z [info     ] Created Permission View: can create on Backfills [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.247525Z [info     ] Added Permission cancreate on Backfills to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.267348Z [info     ] Created Permission View: can edit on Backfills [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.278595Z [info     ] Added Permission canedit on Backfills to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.300910Z [info     ] Created Permission View: can delete on Backfills [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:37.312890Z [info     ] Added Permission candelete on Backfills to role Op [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.325490Z [info     ] Added Permission canread on DAGs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.344697Z [info     ] Added Permission canread on DAG Dependencies to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.362852Z [info     ] Added Permission canread on DAG Code to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.381290Z [info     ] Added Permission canread on DAG Runs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.400518Z [info     ] Added Permission canread on DAG Versions to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.419736Z [info     ] Added Permission canread on DAG Warnings to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.437249Z [info     ] Added Permission canread on Assets to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.453752Z [info     ] Added Permission canread on Asset Aliases to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.471377Z [info     ] Added Permission canread on Backfills to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.490335Z [info     ] Added Permission canread on Cluster Activity to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.506604Z [info     ] Added Permission canread on Pools to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.523242Z [info     ] Added Permission canread on ImportError to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.540231Z [info     ] Added Permission canread on Jobs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.557716Z [info     ] Added Permission canread on My Password to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.575147Z [info     ] Added Permission canedit on My Password to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.592260Z [info     ] Added Permission canread on My Profile to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.609759Z [info     ] Added Permission canedit on My Profile to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.627512Z [info     ] Added Permission canread on SLA Misses to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.645620Z [info     ] Added Permission canread on Task Instances to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.662981Z [info     ] Added Permission canread on Task Logs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.680748Z [info     ] Added Permission canread on XComs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.699578Z [info     ] Added Permission canread on HITL Detail to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.717065Z [info     ] Added Permission canread on Website to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.736195Z [info     ] Added Permission menu access on Browse to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.753722Z [info     ] Added Permission menu access on DAGs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.771011Z [info     ] Added Permission menu access on DAG Dependencies to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.787611Z [info     ] Added Permission menu access on DAG Runs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.804681Z [info     ] Added Permission menu access on Assets to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.824347Z [info     ] Added Permission menu access on Cluster Activity to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.840565Z [info     ] Added Permission menu access on Documentation to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.852051Z [info     ] Added Permission menu access on Docs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.861929Z [info     ] Added Permission menu access on Jobs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.870547Z [info     ] Added Permission menu access on SLA Misses to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.880244Z [info     ] Added Permission menu access on Task Instances to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.886066Z [info     ] Added Permission canedit on DAGs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.892702Z [info     ] Added Permission candelete on DAGs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.909492Z [info     ] Added Permission cancreate on Task Instances to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.920623Z [info     ] Added Permission canedit on Task Instances to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.930543Z [info     ] Added Permission candelete on Task Instances to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.941489Z [info     ] Added Permission cancreate on DAG Runs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.951048Z [info     ] Added Permission canedit on DAG Runs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.962675Z [info     ] Added Permission candelete on DAG Runs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.972652Z [info     ] Added Permission canedit on HITL Detail to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.981397Z [info     ] Added Permission cancreate on Assets to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:37.991986Z [info     ] Added Permission menu access on Admin to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.001133Z [info     ] Added Permission menu access on Dag Bundles to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.011668Z [info     ] Added Permission canread on Dag Bundles to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.022153Z [info     ] Added Permission menu access on Configurations to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.031527Z [info     ] Added Permission menu access on Connections to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.042330Z [info     ] Added Permission menu access on Pools to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.052121Z [info     ] Added Permission menu access on Plugins to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.062703Z [info     ] Added Permission menu access on Variables to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.071285Z [info     ] Added Permission menu access on Providers to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.080838Z [info     ] Added Permission menu access on XComs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.090984Z [info     ] Added Permission menu access on HITL Detail to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.099854Z [info     ] Added Permission canread on Configurations to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.110446Z [info     ] Added Permission cancreate on Connections to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.118974Z [info     ] Added Permission canread on Connections to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.129478Z [info     ] Added Permission canedit on Connections to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.138834Z [info     ] Added Permission candelete on Connections to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.148898Z [info     ] Added Permission cancreate on Pools to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.167041Z [info     ] Added Permission canedit on Pools to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.184879Z [info     ] Added Permission candelete on Pools to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.203695Z [info     ] Added Permission canread on Plugins to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.221645Z [info     ] Added Permission canread on Providers to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.239860Z [info     ] Added Permission cancreate on Variables to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.255553Z [info     ] Added Permission canread on Variables to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.267163Z [info     ] Added Permission canedit on Variables to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.280239Z [info     ] Added Permission candelete on Variables to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.294361Z [info     ] Added Permission cancreate on XComs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.303970Z [info     ] Added Permission canedit on XComs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.316040Z [info     ] Added Permission candelete on XComs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.331488Z [info     ] Added Permission canedit on Assets to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.349421Z [info     ] Added Permission candelete on Assets to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.367900Z [info     ] Added Permission cancreate on Backfills to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.386000Z [info     ] Added Permission canedit on Backfills to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.403901Z [info     ] Added Permission candelete on Backfills to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.429855Z [info     ] Created Permission View: can read on Audit Logs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.440651Z [info     ] Added Permission canread on Audit Logs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.460231Z [info     ] Created Permission View: menu access on Audit Logs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.469491Z [info     ] Added Permission menu access on Audit Logs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.495428Z [info     ] Created Permission View: can read on All Audit Logs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.504481Z [info     ] Added Permission canread on All Audit Logs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.529448Z [info     ] Created Permission View: can read on All Import Errors [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.538964Z [info     ] Added Permission canread on All Import Errors to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.561280Z [info     ] Created Permission View: can read on All Reparses [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.570227Z [info     ] Added Permission canread on All Reparses to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.594377Z [info     ] Created Permission View: can read on Task Reschedules [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.603566Z [info     ] Added Permission canread on Task Reschedules to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.622991Z [info     ] Created Permission View: menu access on Task Reschedules [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.632977Z [info     ] Added Permission menu access on Task Reschedules to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.657084Z [info     ] Created Permission View: can read on Triggers [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.666278Z [info     ] Added Permission canread on Triggers to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.686521Z [info     ] Created Permission View: menu access on Triggers [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.697176Z [info     ] Added Permission menu access on Triggers to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.720799Z [info     ] Created Permission View: can read on Passwords [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.731532Z [info     ] Added Permission canread on Passwords to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.752514Z [info     ] Created Permission View: can edit on Passwords [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.762731Z [info     ] Added Permission canedit on Passwords to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.782929Z [info     ] Created Permission View: can read on Roles [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.792539Z [info     ] Added Permission canread on Roles to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:38.808491Z [info     ] Created Permission View: can edit on Roles [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:38.816942Z [info     ] Added Permission canedit on Roles to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.032224Z [info     ] Created Permission View: can create on Users [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.050564Z [info     ] Added Permission cancreate on Users to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.069988Z [info     ] Created Permission View: can read on Users [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.086476Z [info     ] Added Permission canread on Users to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.107029Z [info     ] Created Permission View: can edit on Users [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.124591Z [info     ] Added Permission canedit on Users to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.144334Z [info     ] Created Permission View: can delete on Users [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.162221Z [info     ] Added Permission candelete on Users to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.198925Z [info     ] Created Permission View: menu access on List Users [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.215932Z [info     ] Added Permission menu access on List Users to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.253633Z [info     ] Created Permission View: menu access on Security [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.271614Z [info     ] Added Permission menu access on Security to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.310260Z [info     ] Created Permission View: can create on Roles [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.319086Z [info     ] Added Permission cancreate on Roles to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.331573Z [info     ] Created Permission View: can delete on Roles [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.339537Z [info     ] Added Permission candelete on Roles to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.363210Z [info     ] Created Permission View: menu access on List Roles [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.376040Z [info     ] Added Permission menu access on List Roles to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.412053Z [info     ] Created Permission View: can read on User Stats Chart [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.426382Z [info     ] Added Permission canread on User Stats Chart to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.451936Z [info     ] Created Permission View: menu access on User's Statistics [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.465375Z [info     ] Added Permission menu access on User's Statistics to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.512554Z [info     ] Created Permission View: can read on Permissions [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.526743Z [info     ] Added Permission canread on Permissions to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.555691Z [info     ] Created Permission View: menu access on Actions [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.569354Z [info     ] Added Permission menu access on Actions to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.611647Z [info     ] Created Permission View: can read on View Menus [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.621854Z [info     ] Added Permission canread on View Menus to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.642621Z [info     ] Created Permission View: menu access on Resources [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.654088Z [info     ] Added Permission menu access on Resources to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.712997Z [info     ] Created Permission View: can read on Permission Views [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.728550Z [info     ] Added Permission canread on Permission Views to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:39.765534Z [info     ] Created Permission View: menu access on Permission Pairs [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2081
+airflow-init-1  | 2026-12-27T11:26:39.783790Z [info     ] Added Permission menu access on Permission Pairs to role Admin [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:2143
+airflow-init-1  | 2026-12-27T11:26:40.179558Z [info     ] Added user airflow          [airflow.providers.fab.auth_manager.security_manager.override] loc=override.py:1697
+airflow-init-1  | User "airflow" created with role "Admin"
+airflow-init-1  | 3.4.1
+airflow-init-1  |
+airflow-init-1  | Files in shared volumes:
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/config:
+airflow-init-1  | total 204
+airflow-init-1  | drwxr-xr-x 2    1000 1000   4096 Dec 27 11:26 .
+airflow-init-1  | drwxrwxr-x 1 airflow root   4096 Dec 27 11:26 ..
+airflow-init-1  | -rw------- 1 root    root 199331 Dec 27 11:26 airflow.cfg
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/dags:
+airflow-init-1  | total 8
+airflow-init-1  | drwxr-xr-x 2    1000 1000 4096 Dec 27 11:00 .
+airflow-init-1  | drwxrwxr-x 1 airflow root 4096 Dec 27 11:26 ..
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/logs:
+airflow-init-1  | total 8
+airflow-init-1  | drwxr-xr-x 2    1000 1000 4096 Dec 27 11:00 .
+airflow-init-1  | drwxrwxr-x 1 airflow root 4096 Dec 27 11:26 ..
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/plugins:
+airflow-init-1  | total 8
+airflow-init-1  | drwxr-xr-x 2    1000 1000 4096 Dec 27 11:00 .
+airflow-init-1  | drwxrwxr-x 1 airflow root 4096 Dec 27 11:26 ..
+airflow-init-1  |
+airflow-init-1  | Running airflow config list to create default config file ifmissing.
+airflow-init-1  |
+airflow-init-1  | The container is run as root user. For security, consider using a regular user account.
+airflow-init-1  | Values are hidden by default. Use `--show-values` to displaythem (may include sensitive data).
+airflow-init-1  |
+airflow-init-1  | Files in shared volumes:
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/config:
+airflow-init-1  | total 204
+airflow-init-1  | drwxr-xr-x 2    1000 1000   4096 Dec 27 11:26 .
+airflow-init-1  | drwxrwxr-x 1 airflow root   4096 Dec 27 11:26 ..
+airflow-init-1  | -rw------- 1 root    root 199331 Dec 27 11:26 airflow.cfg
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/dags:
+airflow-init-1  | total 8
+airflow-init-1  | drwxr-xr-x 2    1000 1000 4096 Dec 27 11:00 .
+airflow-init-1  | drwxrwxr-x 1 airflow root 4096 Dec 27 11:26 ..
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/logs:
+airflow-init-1  | total 8
+airflow-init-1  | drwxr-xr-x 2    1000 1000 4096 Dec 27 11:00 .
+airflow-init-1  | drwxrwxr-x 1 airflow root 4096 Dec 27 11:26 ..
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/plugins:
+airflow-init-1  | total 8
+airflow-init-1  | drwxr-xr-x 2    1000 1000 4096 Dec 27 11:00 .
+airflow-init-1  | drwxrwxr-x 1 airflow root 4096 Dec 27 11:26 ..
+airflow-init-1  |
+airflow-init-1  | Change ownership of files in /opt/airflow to 1000:0
+airflow-init-1  |
+airflow-init-1  |
+airflow-init-1  | Change ownership of files in shared volumes to 1000:0
+airflow-init-1  |
+airflow-init-1  | ownership of '/opt/airflow/logs' retained as 1000:root
+airflow-init-1  | ownership of '/opt/airflow/dags' retained as 1000:root
+airflow-init-1  | ownership of '/opt/airflow/plugins' retained as 1000:root
+airflow-init-1  | ownership of '/opt/airflow/config/airflow.cfg' retained as 1000:root
+airflow-init-1  | ownership of '/opt/airflow/config' retained as 1000:root
+airflow-init-1  |
+airflow-init-1  | Files in shared volumes:
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/config:
+airflow-init-1  | total 204
+airflow-init-1  | drwxr-xr-x 2 1000 root   4096 Dec 27 11:26 .
+airflow-init-1  | drwxrwxr-x 1 1000 root   4096 Dec 27 11:26 ..
+airflow-init-1  | -rw------- 1 1000 root 199331 Dec 27 11:26 airflow.cfg
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/dags:
+airflow-init-1  | total 8
+airflow-init-1  | drwxr-xr-x 2 1000 root 4096 Dec 27 11:00 .
+airflow-init-1  | drwxrwxr-x 1 1000 root 4096 Dec 27 11:26 ..
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/logs:
+airflow-init-1  | total 8
+airflow-init-1  | drwxr-xr-x 2 1000 root 4096 Dec 27 11:00 .
+airflow-init-1  | drwxrwxr-x 1 1000 root 4096 Dec 27 11:26 ..
+airflow-init-1  |
+airflow-init-1  | /opt/airflow/plugins:
+airflow-init-1  | total 8
+airflow-init-1  | drwxr-xr-x 2 1000 root 4096 Dec 27 11:00 .
+airflow-init-1  | drwxrwxr-x 1 1000 root 4096 Dec 27 11:26 ..
+airflow-init-1 exited with code 0
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ sudo docker compose up -d
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+[+] up 8/8
+ ✔ Container airflow-redis-1                 Healthy                       0.6s
+ ✔ Container airflow-postgres-1              Healthy                       0.6s
+ ✔ Container airflow-airflow-apiserver-1     Healthy                      62.2s
+ ✔ Container airflow-airflow-scheduler-1     Started                      30.5s
+ ✔ Container airflow-airflow-dag-processor-1 Started                      29.6s
+ ✔ Container airflow-airflow-triggerer-1     Started                      29.9s
+ ✔ Container airflow-airflow-worker-1        Started                      62.2s
+ ✔ Container airflow-airflow-init-1          Exited                       28.7s
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ sudo docker compose ps
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+NAME                              IMAGE                  COMMAND   SERVICE                 CREATED              STATUS                        PORTS
+airflow-airflow-apiserver-1       apache/airflow:3.4.1   "/usr/bin/dumb-init …"   airflow-apiserver       About a minute ago   Up About a minute (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+airflow-airflow-dag-processor-1   apache/airflow:3.4.1   "/usr/bin/dumb-init …"   airflow-dag-processor   About a minute ago   Up About a minute (healthy)   8080/tcp
+airflow-airflow-scheduler-1       apache/airflow:3.4.1   "/usr/bin/dumb-init …"   airflow-scheduler       About a minute ago   Up About a minute (healthy)   8080/tcp
+airflow-airflow-triggerer-1       apache/airflow:3.4.1   "/usr/bin/dumb-init …"   airflow-triggerer       About a minute ago   Up About a minute (healthy)   8080/tcp
+airflow-airflow-worker-1          apache/airflow:3.4.1   "/usr/bin/dumb-init …"   airflow-worker          About a minute ago   Up 42 seconds (healthy)       8080/tcp
+airflow-postgres-1                postgres:16            "docker-entrypoint.s…"   postgres                3 minutes ago        Up 3 minutes (healthy)        5432/tcp
+airflow-redis-1                   redis:7.2-bookworm     "docker-entrypoint.s…"   redis                   3 minutes ago        Up 3 minutes (healthy)        6379/tcp
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ cd ~/Airflow
+sudo docker compose stop
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+WARN[0000] The "FERNET_KEY" variable is not set. Defaulting to a blank string.
+[+] stop 8/8
+ ✔ Container airflow-airflow-worker-1        Stopped                       3.4s
+ ✔ Container airflow-airflow-scheduler-1     Stopped                       1.5s
+ ✔ Container airflow-airflow-dag-processor-1 Stopped                       1.5s
+ ✔ Container airflow-airflow-triggerer-1     Stopped                       0.5s
+ ✔ Container airflow-airflow-apiserver-1     Stopped                       2.7s
+ ✔ Container airflow-airflow-init-1          Stopped                       0.1s
+ ✔ Container airflow-redis-1                 Stopped                       0.5s
+ ✔ Container airflow-postgres-1              Stopped                       0.3s
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$ cd ~/Airflow
+explorer.exe .
+leriarem@WIN-CIB8F2B2PR3:~/Airflow$
